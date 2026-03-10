@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .content{
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5)),
+        url("{% static 'bg.jpg' %}");
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/register">Register</a>
+        <a href="/login">Login</a>
+    </div>
+    <div class="content">
+    <div class="main">
+    <h1>Register page</h1>
+
+    <form method="post" action="">
+        {% csrf_token %}
+        <label for="username">Username:</label>
+        <input type="text" name="uname" required placeholder="username"><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" placeholder="email" required><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" name="pwd" placeholder="password" required><br><br>
+
+        <label for="dob">Date Of Birth:</label>
+        <input type="date" name="dob" required><br><br>
+
+        <input type="submit" value="Register">
+
+    </form>
+    </div>
+    </div>
+</body>
+</html>
